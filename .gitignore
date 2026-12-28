@@ -1,14 +1,5 @@
 __pycache__/
-*.py[cod]
-*.pyo
-venv/
-.venv/
-build/
-install/
-log/
-*.log
-*.lock
+*.pyc
 .DS_Store
 Thumbs.db
-.vscode/*
-!.vscode/tasks.json
+*.log
