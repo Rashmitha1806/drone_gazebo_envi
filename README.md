@@ -1,154 +1,146 @@
----
-language:
-- as
-- bn
-- brx
-- doi
-- en
-- gom
-- gu
-- hi
-- kn
-- ks
-- kas
-- mai
-- ml
-- mr
-- mni
-- mnb
-- ne
-- or
-- pa
-- sa
-- sat
-- sd
-- snd
-- ta
-- te
-- ur
-language_details: >-
-  asm_Beng, ben_Beng, brx_Deva, doi_Deva, eng_Latn, gom_Deva, guj_Gujr,
-  hin_Deva, kan_Knda, kas_Arab, kas_Deva, mai_Deva, mal_Mlym, mar_Deva,
-  mni_Beng, mni_Mtei, npi_Deva, ory_Orya, pan_Guru, san_Deva, sat_Olck,
-  snd_Arab, snd_Deva, tam_Taml, tel_Telu, urd_Arab
-tags:
-- indictrans2
-- translation
-- ai4bharat
-- multilingual
-license: mit
-datasets:
-- flores-200
-- IN22-Gen
-- IN22-Conv
-metrics:
-- bleu
-- chrf
-- chrf++
-- comet
-inference: false
----
+# drone_gazebo_envi
 
-# IndicTrans2
+A realistic small-town simulation world for **Gazebo Harmonic**, built as the environment for a drone project.
+It has roads, houses, shops, apartments, a park, two warehouses with yards, vehicles, street lamps, Blender-grown trees and hilly terrain.
+No ROS is needed to run it.
 
-This is the model card of IndicTrans2 Indic-En Distilled 200M variant.
+![Town overview](preview/oblique.png)
 
-Please refer to [section 7.6: Distilled Models](https://openreview.net/forum?id=vfT4YuzAYA) in the TMLR submission for further details on model training, data and metrics.
+## Contents of the world
 
-🚩**NOTE** 🚩[Indic-Translate](https://huggingface.co/bodhan-ai/indic-translate) is now available. It supports 22 Indian languages as well as English and has better translation capabilities compared to **IndicTrans2**. We recommend using **Indic-Translate**.
+| Area | What is in it |
+|---|---|
+| Roads | Grid of roads with lane markings, zebra crossings, sidewalks and street lamps (left-hand traffic) |
+| Residential | 8 houses in 4 styles (plaster and brick, gable roofs, chimneys) |
+| Commercial | 2 shops with awnings, 2 towers, 2 apartment blocks (rooftop units, parapets) |
+| Park | Four lawns around a fountain, with trees |
+| Industrial | 2 warehouses (roll-up doors, ribbon windows), shipping containers, delivery trucks |
+| Vehicles | Parked cars along the main road |
+| Trees | Oak-like and pine-like trees grown in Blender, plus a forest on the hills |
+| Terrain | 400 x 400 m heightmap valley with grass and dirt textures; the town area is flat |
 
-### Usage Instructions
+The town footprint is about 160 x 90 m.
 
-Please refer to the [github repository](https://github.com/AI4Bharat/IndicTrans2/tree/main/huggingface_interface) for a detail description on how to use HF compatible IndicTrans2 models for inference.
+![Top view](preview/top.png)
 
-```python
-import torch
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
-from IndicTransToolkit.processor import IndicProcessor
-# recommended to run this on a gpu with flash_attn installed
-# don't set attn_implemetation if you don't have flash_attn
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+## Requirements
 
-src_lang, tgt_lang = "hin_Deva", "eng_Latn"
-model_name = "ai4bharat/indictrans2-indic-en-dist-200M"
-tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
+- Ubuntu 22.04 or 24.04 (native, VM, or WSL2 with WSLg)
+- Gazebo Harmonic (gz-sim 8)
+- Optional: Blender 3.6+ (only to regenerate the trees), Python 3 with `numpy` and `Pillow` (only to regenerate the town)
 
-model = AutoModelForSeq2SeqLM.from_pretrained(
-    model_name, 
-    trust_remote_code=True, 
-    torch_dtype=torch.float16, # performance might slightly vary for bfloat16
-    attn_implementation="flash_attention_2"
-).to(DEVICE)
+Install Gazebo Harmonic:
 
-ip = IndicProcessor(inference=True)
-
-input_sentences = [
-    "जब मैं छोटा था, मैं हर रोज़ पार्क जाता था।",
-    "हमने पिछले सप्ताह एक नई फिल्म देखी जो कि बहुत प्रेरणादायक थी।",
-    "अगर तुम मुझे उस समय पास मिलते, तो हम बाहर खाना खाने चलते।",
-    "मेरे मित्र ने मुझे उसके जन्मदिन की पार्टी में बुलाया है, और मैं उसे एक तोहफा दूंगा।",
-]
-
-batch = ip.preprocess_batch(
-    input_sentences,
-    src_lang=src_lang,
-    tgt_lang=tgt_lang,
-)
-
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-
-# Tokenize the sentences and generate input encodings
-inputs = tokenizer(
-    batch,
-    truncation=True,
-    padding="longest",
-    return_tensors="pt",
-    return_attention_mask=True,
-).to(DEVICE)
-
-# Generate translations using the model
-with torch.no_grad():
-    generated_tokens = model.generate(
-        **inputs,
-        use_cache=True,
-        min_length=0,
-        max_length=256,
-        num_beams=5,
-        num_return_sequences=1,
-    )
-
-# Decode the generated tokens into text
-generated_tokens = tokenizer.batch_decode(
-    generated_tokens,
-    skip_special_tokens=True,
-    clean_up_tokenization_spaces=True,
-)
-
-# Postprocess the translations, including entity replacement
-translations = ip.postprocess_batch(generated_tokens, lang=tgt_lang)
-
-for input_sentence, translation in zip(input_sentences, translations):
-    print(f"{src_lang}: {input_sentence}")
-    print(f"{tgt_lang}: {translation}")
+```bash
+sudo apt update && sudo apt install -y curl lsb-release gnupg unzip
+sudo curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list > /dev/null
+sudo apt update && sudo apt install -y gz-harmonic
+gz sim --version        # should print 8.x
 ```
 
-### 📢 Long Context IT2 Models
-- New RoPE based IndicTrans2 models which are capable of handling sequence lengths **upto 2048 tokens** are available [here](https://huggingface.co/collections/prajdabre/indictrans2-rope-6742ddac669a05db0804db35)
-- These models can be used by just changing the `model_name` parameter. Please read the model card of the RoPE-IT2 models for more information about the generation.
-- It is recommended to run these models with `flash_attention_2` for efficient generation. 
+## Quick start
 
-### Citation
+```bash
+git clone https://github.com/Rashmitha1806/drone_gazebo_envi.git
+cd drone_gazebo_envi
+bash check.sh           # optional: checks Gazebo, the display and the project files
+bash run.sh             # launches the world (the first start can take about a minute)
+```
 
-If you consider using our work then please cite using:
+Launch options:
+
+| Command | Use it when |
+|---|---|
+| `bash run.sh` | Normal launch |
+| `bash run.sh --soft` | Black window or crash (software rendering, slower but reliable on WSL and VMs) |
+| `bash run.sh --flat` | The heightmap terrain fails to load (flat-ground fallback world) |
+
+Manual equivalent:
+
+```bash
+export GZ_SIM_RESOURCE_PATH=$PWD/models
+gz sim -r worlds/drone_town.sdf
+```
+
+### WSL and VS Code
+
+1. Install the **WSL** extension in VS Code and run **WSL: Connect to WSL**.
+2. Keep the project in your Linux home folder (`~/drone_gazebo_envi`), not under `/mnt/c/...`. It is much faster there.
+3. Run the commands above in the VS Code terminal. The Gazebo window opens on the Windows desktop through WSLg.
+4. If there is no window, run `wsl --update` in PowerShell, then `wsl --shutdown`, and reopen.
+
+With the project folder open in VS Code, `Ctrl+Shift+B` runs the default launch task (`.vscode/tasks.json`).
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Black window or crash | `bash run.sh --soft` |
+| No window at all (WSL) | `echo $DISPLAY` should print `:0`; otherwise `wsl --update`, then `wsl --shutdown` |
+| `Unable to find uri [model://...]` | Run from the project folder with `bash run.sh` (it sets `GZ_SIM_RESOURCE_PATH`) |
+| Gazebo opens but shows a start dialog or an empty scene | The world was not loaded: run `bash run.sh` and read the terminal output for `[Err]` lines |
+| Terrain grey or missing | `bash run.sh --flat`, then use absolute `file://` paths in `models/terrain/model.sdf` |
+| Permission denied | `chmod -R u+rwX .` |
+| Very slow | `bash run.sh --soft`, or rebuild lighter trees (see below) |
+
+## World layout
+
+World frame in metres, +x east, origin at the main-road crossing between the shop blocks.
 
 ```
-@article{gala2023indictrans,
-title={IndicTrans2: Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages},
-author={Jay Gala and Pranjal A Chitale and A K Raghavan and Varun Gumma and Sumanth Doddapaneni and Aswanth Kumar M and Janki Atul Nawale and Anupama Sujatha and Ratish Puduppully and Vivek Raghavan and Pratyush Kumar and Mitesh M Khapra and Raj Dabre and Anoop Kunchukuttan},
-journal={Transactions on Machine Learning Research},
-issn={2835-8856},
-year={2023},
-url={https://openreview.net/forum?id=vfT4YuzAYA},
-note={}
-}
+Roads:   x = -60, -20, 20, 60      y = -40, 0, 40      (main road is y = 0)
+Blocks:  residential  x = -40
+         shops/towers x = 0
+         apartments   x = 40, y < 0
+         park         x = 40, y > 0
+         warehouses   x = 80
 ```
+
+The ground is flat (z = 0) over the whole town, with hills outside it. Spawn a drone above, for example, `(0, 0, 2)`.
+The GPS origin in `worlds/drone_town.sdf` is a placeholder; set your own latitude and longitude.
+
+## Repository structure
+
+```
+worlds/       drone_town.sdf (main world), drone_town_flat.sdf (fallback)
+models/       buildings, trees, vehicles, lamps, terrain (OBJ meshes + textures, simple collisions)
+launch/       town.launch.py (optional ROS 2 launch, needs ros_gz_sim for Harmonic)
+preview/      overview images
+run.sh        launcher
+check.sh      setup and project check
+generate_town.py   procedural generator for the town, terrain and world file
+blender_trees.py   Blender script that grows the trees
+preview.py         quick preview renderer (no Gazebo needed)
+```
+
+## Regenerate or change the world
+
+```bash
+python3 generate_town.py --seed 11        # new terrain, car and hill-forest layout (keeps the Blender trees)
+python3 preview.py                        # preview images in preview/
+```
+
+Trees (needs Blender):
+
+```bash
+blender -b -P blender_trees.py -- --out models                  # default quality
+blender -b -P blender_trees.py -- --out models --quality low    # lighter trees for weak GPUs
+blender -b -P blender_trees.py -- --out models --quality high --seed 11
+```
+
+Tree models: `tree_a`, `tree_a_small` (broadleaf), `tree_b`, `tree_b_small` (conifer). The `*_far` copies are lighter versions used for the distant hill forest.
+
+![Trees](preview/trees_sheet.png)
+
+## Notes
+
+- Meshes are OBJ (Z-up) with textures next to the mesh. Collisions are simple boxes and cylinders, so lidar and depth sensors work.
+- The preview images are quick renders from the generator, not Gazebo screenshots.
+
+## Roadmap
+
+- [ ] Add the drone (PX4 or ArduPilot SITL)
+- [ ] Sensors: camera, lidar, IMU, GPS
+- [ ] Autonomous flight and mission scripts
+- [ ] Optional: wind, other terrains (mountains, farmland, coast)
