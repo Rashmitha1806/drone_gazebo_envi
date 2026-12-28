@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="warehouse_b">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://warehouse_b/meshes/warehouse_b.obj</uri></mesh></geometry>
+      </visual>
+      <collision name="c0">
+        <pose>0.000 0.000 4.500 0 0 0</pose>
+        <geometry><box><size>28.000 16.000 9.000</size></box></geometry>
+      </collision>
+      <collision name="c1">
+        <pose>0.000 0.000 9.704 0 0 0</pose>
+        <geometry><box><size>28.000 9.600 1.408</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

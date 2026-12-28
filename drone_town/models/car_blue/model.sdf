@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="car_blue">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://car_blue/meshes/car_blue.obj</uri></mesh></geometry>
+      </visual>
+      <collision name="c0">
+        <pose>0.000 0.000 0.950 0 0 0</pose>
+        <geometry><box><size>4.400 1.800 1.400</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

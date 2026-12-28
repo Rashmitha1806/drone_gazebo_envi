@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="tree_a_far">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://tree_a_far/meshes/tree_a_far.obj</uri></mesh></geometry>
+      </visual>
+      <collision name="trunk">
+        <pose>0 0 1.800 0 0 0</pose>
+        <geometry><cylinder><radius>0.396</radius><length>3.600</length></cylinder></geometry>
+      </collision>
+      <collision name="canopy">
+        <pose>0 0 5.272 0 0 0</pose>
+        <geometry><sphere><radius>4.244</radius></sphere></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,59 @@
+newmtl asphalt
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd asphalt.jpg
+
+newmtl paint_w
+Ka 0.880 0.880 0.860
+Kd 0.880 0.880 0.860
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+
+newmtl paint_y
+Ka 0.900 0.720 0.100
+Kd 0.900 0.720 0.100
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+
+newmtl concrete
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd concrete.jpg
+
+newmtl grass
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd grass.jpg
+
+newmtl water
+Ka 0.220 0.420 0.520
+Kd 0.220 0.420 0.520
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+
+newmtl concrete_dark
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd concrete_dark.jpg

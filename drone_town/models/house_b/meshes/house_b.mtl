@@ -1,0 +1,35 @@
+newmtl house_b_facade
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd house_b_facade.jpg
+
+newmtl house_b_front
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd house_b_front.jpg
+
+newmtl house_b_roof
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd house_b_roof.jpg
+
+newmtl house_b_plain
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd house_b_plain.jpg

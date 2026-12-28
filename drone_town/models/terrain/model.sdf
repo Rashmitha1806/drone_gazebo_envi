@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="terrain">
+    <static>true</static>
+    <link name="link">
+      <collision name="collision">
+        <geometry><heightmap><uri>model://terrain/heightmap.png</uri><size>400 400 20</size><pos>0 0 0</pos></heightmap></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <heightmap>
+            <use_terrain_paging>false</use_terrain_paging>
+            <texture><diffuse>model://terrain/grass.jpg</diffuse><normal>model://terrain/grass_normal.png</normal><size>8</size></texture>
+            <texture><diffuse>model://terrain/dirt.jpg</diffuse><normal>model://terrain/dirt_normal.png</normal><size>10</size></texture>
+            <blend><min_height>7</min_height><fade_dist>5</fade_dist></blend>
+            <uri>model://terrain/heightmap.png</uri><size>400 400 20</size><pos>0 0 0</pos>
+          </heightmap>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

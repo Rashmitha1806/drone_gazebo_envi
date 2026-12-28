@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="container_red">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://container_red/meshes/container_red.obj</uri></mesh></geometry>
+      </visual>
+      <collision name="c0">
+        <pose>0.000 0.000 1.300 0 0 0</pose>
+        <geometry><box><size>6.100 2.440 2.600</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

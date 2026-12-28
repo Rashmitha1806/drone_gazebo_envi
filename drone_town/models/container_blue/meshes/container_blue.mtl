@@ -1,0 +1,17 @@
+newmtl container_blue_side
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd container_blue_side.jpg
+
+newmtl container_blue_end
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd container_blue_end.jpg

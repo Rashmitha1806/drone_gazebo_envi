@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="house_a">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://house_a/meshes/house_a.obj</uri></mesh></geometry>
+      </visual>
+      <collision name="c0">
+        <pose>0.000 0.000 3.200 0 0 0</pose>
+        <geometry><box><size>8.000 12.000 6.400</size></box></geometry>
+      </collision>
+      <collision name="c1">
+        <pose>0.000 0.000 7.208 0 0 0</pose>
+        <geometry><box><size>5.600 12.000 1.616</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,43 @@
+newmtl shop_a_shop
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd shop_a_shop.jpg
+
+newmtl shop_a_facade
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd shop_a_facade.jpg
+
+newmtl gravel_roof
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd gravel_roof.jpg
+
+newmtl concrete
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd concrete.jpg
+
+newmtl hvac
+Ka 0.620 0.630 0.650
+Kd 0.620 0.630 0.650
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2

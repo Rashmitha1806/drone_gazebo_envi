@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="apt_b">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://apt_b/meshes/apt_b.obj</uri></mesh></geometry>
+      </visual>
+      <collision name="c0">
+        <pose>0.000 0.000 6.750 0 0 0</pose>
+        <geometry><box><size>16.000 12.000 13.500</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

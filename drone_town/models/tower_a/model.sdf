@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="tower_a">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://tower_a/meshes/tower_a.obj</uri></mesh></geometry>
+      </visual>
+      <collision name="c0">
+        <pose>0.000 0.000 11.550 0 0 0</pose>
+        <geometry><box><size>16.000 12.000 23.100</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

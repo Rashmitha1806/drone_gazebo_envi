@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="street_lamp">
+    <static>true</static>
+    <link name="link">
+      <visual name="visual">
+        <geometry><mesh><uri>model://street_lamp/meshes/street_lamp.obj</uri></mesh></geometry>
+      </visual>
+      <collision name="c0">
+        <pose>0.000 0.000 3.500 0 0 0</pose>
+        <geometry><cylinder><radius>0.120</radius><length>7.000</length></cylinder></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

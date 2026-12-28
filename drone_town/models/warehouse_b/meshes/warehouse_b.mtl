@@ -1,0 +1,60 @@
+newmtl concrete
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd concrete.jpg
+
+newmtl warehouse_b_metal
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd warehouse_b_metal.jpg
+
+newmtl warehouse_b_roof
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd warehouse_b_roof.jpg
+
+newmtl warehouse_b_door
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd warehouse_b_door.jpg
+
+newmtl warehouse_b_ribbon
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+map_Kd warehouse_b_ribbon.jpg
+
+newmtl pdoor
+Ka 0.300 0.320 0.360
+Kd 0.300 0.320 0.360
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
+
+newmtl vent
+Ka 0.550 0.570 0.600
+Kd 0.550 0.570 0.600
+Ks 0.040 0.040 0.040
+Ns 8
+d 1
+illum 2
